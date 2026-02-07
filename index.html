@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be My Valentine?</title>
+  <style>
+    body {
+      background-color: #FFB6C1; /* Нежно-розовый фон */
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    #cat {
+      max-width: 300px;
+      height: auto;
+      margin: 20px 0;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    #text {
+      font-size: 24px;
+      color: #2c3e50;
+      margin: 20px 0;
+    }
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    #yes {
+      background-color: #74ff79; /* Зелёный для Yes */
+      color: black;
+    }
+    #yes:hover {
+      background-color: #45a049;
+    }
+    #no {
+      background-color: #ff786e; /* Красный для No */
+      color: black;
+    }
+    #no:hover {
+      background-color: #da190b;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <img id="cat" src="cat1.jpg" alt="Котик">
+  <p id="text">will you be my valentine??</p>
+  <div class="buttons" id="buttons">
+    <button id="yes" onclick="yesClick()">Yes</button>
+    <button id="no" onclick="noClick()">No</button>
+  </div>
+
+  <script>
+  let stage = 0;
+  const stages = [
+    { text: "will you be my valentine??", img: "cat1.jpg" },
+    { text: "are u sure??", img: "cat2.jpg" },
+    { text: "Think carefully before you answer", img: "cat3.jpg" },
+    { text: "Last chance to change your mind!!", img: "cat4.jpg" },
+    { text: "yayyyyy", img: "cat5.jpg" }
+  ];
+  const sad = { text: "...", img: "cat6.jpg" };
+
+  function update() {
+    const textElement = document.getElementById("text");
+    const catElement = document.getElementById("cat");
+    const buttonsElement = document.getElementById("buttons");
+
+    if (stage === -1) {
+      textElement.innerText = sad.text;
+      catElement.src = sad.img;
+      buttonsElement.classList.add("hidden");
+    } else {
+      textElement.innerText = stages[stage].text;
+      catElement.src = stages[stage].img;
+      if (stage === stages.length - 1) {
+        buttonsElement.classList.add("hidden");
+      }
+    }
+  }
+
+  function yesClick() {
+    stage++;
+    if (stage >= stages.length) {
+      stage = stages.length - 1;
+    }
+    update();
+  }
+
+  function noClick() {
+    stage = -1;
+    update();
+  }
+
+  // запуск при загрузке страницы
+  update();
+</script>
+</body>
+</html>
